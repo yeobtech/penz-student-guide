@@ -19,6 +19,14 @@ dialog:has(.zoomview){width:min(1180px,96vw);max-width:96vw;box-sizing:border-bo
 
 
 @media(max-width:760px){.guidephotos .shot.context .shotcanvas{max-width:min(100%,var(--mobile-max))}}
+.entryHeading{border-bottom:2px solid var(--ink);padding:0 0 14px}.entryHeading h1{font:700 clamp(31px,4.8vw,66px)/1.12 var(--display);letter-spacing:-.055em;margin:5px 0 14px}.entryHeading p{margin:3px 0}.entryHeading>p:first-child,.entryIndex{color:#465260;font-weight:700;font-size:.87rem}.entryHeading>strong{font-size:clamp(19px,2.3vw,29px)}
+.stageRail{list-style:none;display:flex;gap:0;flex-wrap:wrap;padding:0;margin:10px 0 0;align-items:center}.stageRail li{display:flex;align-items:center;gap:.35em;font-weight:750;font-size:clamp(.86rem,2.7vw,1.1rem);color:#283949}.stageRail li+li:before{content:'→';margin-inline:4px;color:#546371}.stageRail li span{border:1px solid #9eacb8;border-radius:100%;width:1.65em;height:1.65em;display:inline-grid;place-items:center;font:700 .8em/1 system-ui}.stageRail li[aria-current] span{background:#084e97;border-color:#084e97;color:white}.stageRail li[aria-current]{color:#084e97}
+.recoverBox{background:#fff0b7;border-left:5px solid #80550a;padding:clamp(14px,2.5vw,28px);margin:15px 0 22px;display:grid;grid-template-columns:1.4fr 1fr;gap:12px;align-items:center}.recoverBox h2,.entryDirectory h2{font-size:clamp(20px,2.4vw,30px);line-height:1.22;margin:0 0 6px;letter-spacing:-.045em}.recoverBox p,.entryCards p{margin:4px 0;line-height:1.45}.recoverBox .firstClick{display:none}.recoverBox .launchButton{background:#55390c}.recoverBox .guideLink{color:#513500}.launchButton{display:flex;align-items:center;justify-content:space-between;gap:10px;box-sizing:border-box;min-height:48px;padding:10px 16px;border-radius:3px;background:#084f96;color:#fff!important;font-size:clamp(16px,1.75vw,21px);line-height:1.3;font-weight:750;text-decoration:none;word-break:keep-all}.launchButton:hover{filter:brightness(.88)}.launchButton:focus-visible,.guideLink:focus-visible{outline:3px solid #0b72c5;outline-offset:3px}.launchButton span:last-child{font:700 1.1em/1 system-ui}.launchURL{font:500 .8rem/1.4 system-ui;color:#4a5058;overflow-wrap:anywhere;margin:4px 0}.firstClick{margin:.35rem 0;color:#273b4e;font-size:.97rem;line-height:1.5}.guideLink{display:inline-block;padding:8px 0;color:#104c83;text-decoration:underline;text-underline-offset:3px;font-weight:700}.entryCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px)}.entryCards article{border-top:2px solid var(--ink);padding:12px 0}.entryCards h3{font-size:clamp(21px,2.15vw,30px);margin:5px 0 12px;line-height:1.2}.entryDirectory h2{margin-bottom:12px}.entryFinish{border-top:1px solid #d1d7dc;padding-top:8px;color:#37444e;font-size:.9rem}.schoolNote{padding:12px 0;border-top:1px solid #acb3ba}.entrySteps{margin:12px 0 16px}.entrySteps>.launchSite{margin-top:12px;max-width:650px}.entrySteps .firstClick{font-weight:650}.entrySteps .guideLink{margin-top:4px}.resumeSite{margin:12px 0 0;font-size:.92rem}.resumeSite a{font-weight:bold}.stepcopy .launchSite{margin:14px 0}.stepcopy .firstClick{margin:4px 0}.stepcopy .launchURL{margin:4px 0;font-size:.8rem}
+@media(max-width:740px){.entryCards{grid-template-columns:1fr;gap:5px}.recoverBox{grid-template-columns:1fr;gap:6px;margin:10px 0 16px}.entryHeading h1{margin-bottom:8px}.entryHeading{padding-bottom:10px}.recoverBox .guideLink{padding:5px 0 0}.entryDirectory h2{margin-bottom:8px}.entryCards article{padding:8px 0}.stageRail li+li:before{margin-inline:1px}.entryHeading>p{font-size:.94rem}.recoverBox .launchButton{min-height:45px}}
+.quickSites{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(4px,1.15vw,14px);padding:0;margin:12px 0 2px}.quickSites li{min-width:0}.quickSites a{display:flex;flex-direction:column;justify-content:space-between;height:100%;box-sizing:border-box;gap:4px;background:#084f96;color:white;text-decoration:none;border-radius:3px;padding:clamp(7px,1.4vw,17px)}.quickSites a:focus-visible{outline:3px solid #072d53;outline-offset:2px}.quickSites a:hover{background:#063967}.quickSites small{color:#e5f1ff;font-weight:650}.quickSites b{font-size:clamp(.98rem,2vw,1.55rem);line-height:1.24;word-break:keep-all}.quickSites span{font-size:.82rem;font-weight:650}.recoverBox .recoverFallback{font-size:.89rem;margin-top:5px}
+
+.entryHeading .quickHint{font-size:.88rem;font-weight:700;margin:11px 0 0}.quickHint+.quickSites{margin-top:5px}@media(max-width:540px){.quickSites{grid-template-columns:.9fr .83fr 1.27fr}.quickSites b{font-size:1rem}.quickSites span{font-size:.77rem}}
+
 </style><script type="text/plain" id="font-license">Copyright 2012 Google Inc. All Rights Reserved.
 
 This Font Software is licensed under the SIL Open Font License,
@@ -125,16 +133,41 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <script>const pathways={
  one:'교육디지털원패스 가입',pen:'펜즈 가입',find:'원패스 아이디·비밀번호 찾기'
 };
-function studentHome(){
- return '<div class="homeHero"><div class="hero-photo"><p class="eyebrow">'+esc(cfg.school)+' · 학생·학부모용</p><h1>펜즈 학생 가입 안내</h1></div><div class="hero-aside"><p>펜즈에 가입하고 학교용 구글 계정까지 연결하세요.</p><span class="deadline">가입 기한　'+esc(cfg.due)+'</span><p class="helper">완료 기준　'+esc(cfg.criterion)+'</p></div></div><h2 class="sectionTitle">어디에서 시작할까요?</h2><div class="choices">'+choice('one','처음 가입해요','원패스 계정 만들기부터 시작','＋',true)+choice('pen','원패스 계정이 있어요','펜즈 회원가입으로 바로 가기','→')+choice('workspace/0','이미 펜즈에 가입했어요','구글 워크스페이스 가입으로','→')+choice('help','아이디나 비밀번호를 잊었어요','막힌 서비스 선택하기','?')+'</div>';
+function entryData(key){
+ const data={
+  one:['교육디지털원패스','처음 가입해요',URLS.one,'원패스 공식 사이트 열기','첫 화면에서 ‘학생회원가입’을 누르세요.','원패스 학생 계정을 만들면 2단계로 가세요.','one'],
+  pen:['펜즈','원패스 계정이 있어요',URLS.join,'펜즈 공식 가입 화면 열기','약관의 ‘상세보기’를 누르고 학생 가입 유형을 선택하세요.','펜즈 회원가입을 마치면 담임에게 알리고 3단계로 가세요.','pen'],
+  workspace:['구글 워크스페이스','이미 펜즈에 가입했어요',URLS.home,'펜즈 공식 로그인 열기','‘교육디지털원패스’로 로그인한 뒤 구글 워크스페이스의 ‘가입하기’를 누르세요.','학교용 구글 계정이 연결되면 Drive를 열어 확인하세요.','workspace/0'],
+  find:['원패스 계정 찾기','',URLS.one,'원패스 열고 계정 찾기','첫 화면에서 ‘아이디/비밀번호 찾기’를 누르세요.','','find']
+ };return data[key];
 }
+function launchSite(key,customHint){
+ const [, ,url,title,hint]=entryData(key);
+ return '<div class="launchSite"><a class="launchButton" target="_blank" rel="noopener noreferrer" href="'+url+'"><span>'+title+'</span><span aria-hidden="true">↗</span></a><p class="launchURL">'+esc(url.replace('https://',''))+' · 새 탭</p><p class="firstClick">'+(customHint||hint)+'</p></div>';
+}
+function stageRail(active){
+ if(!active)return '<ol class="quickSites" aria-label="공식 사이트 바로가기">'+['one','pen','workspace'].map((key,i)=>{const d=entryData(key);return '<li><a href="'+d[2]+'" target="_blank" rel="noopener noreferrer" aria-label="'+d[3]+' · '+d[0]+' · 새 탭"><small>'+(i+1)+'단계</small><b>'+['원패스','펜즈','구글<br>워크스페이스'][i]+'</b><span>'+['공식 접속','가입 화면','펜즈 로그인'][i]+' ↗</span></a></li>'}).join('')+'</ol>';
+
+ return '<ol class="stageRail" aria-label="수업 준비 순서">'+['one','pen','workspace'].map((key,i)=>'<li'+(active===key?' aria-current="step"':'')+'><span>'+(i+1)+'</span>'+['원패스','펜즈','구글 워크스페이스'][i]+'</li>').join('')+'</ol>';
+}
+function recoverBox(){
+ return '<section class="recoverBox" aria-labelledby="recoverTitle"><div><h2 id="recoverTitle">원패스 아이디나 비밀번호를 잊었나요?</h2><p>먼저 원패스 첫 화면에서 <strong>‘아이디/비밀번호 찾기’</strong>를 누르세요.</p><p class="recoverFallback">휴대전화와 가입 때 등록한 이메일을 모두 쓸 수 없다면 담임선생님께 원패스 비밀번호 초기화를 요청하세요.</p></div><div>'+launchSite('find')+link('find','나이에 맞는 찾기 방법 보기 →','guideLink')+'</div></section>';
+}
+function studentHome(){
+ const stages=['one','pen','workspace'];
+ return '<div class="entryHeading"><p>'+esc(cfg.school)+' · 학생·학부모용</p><h1>펜즈 학생 가입 안내</h1><strong>수업 준비는 세 단계예요.</strong><p>원패스 다음은 펜즈 가입, 펜즈 다음은 구글 계정 연결이에요.</p>'+'<p class="quickHint">지금 필요한 공식 사이트 열기 ↗ · 새 탭</p>'+stageRail('')+'</div>'+recoverBox()+'<section class="entryDirectory"><h2>어디에서 가입하나요?</h2><div class="entryCards">'+stages.map((key,i)=>{
+  const [name,situation,,,,finish,route]=entryData(key);
+  return '<article><p class="entryIndex">'+(i+1)+'단계 · '+situation+'</p><h3>'+name+'</h3>'+launchSite(key)+link(route,'사진으로 가입 순서 보기 →','guideLink')+'<p class="entryFinish">'+finish+'</p></article>';
+ }).join('')+'</div></section><div class="schoolNote"><b>가입 기한</b> '+esc(cfg.due)+'　 <b>학교 보고 기준</b> '+esc(cfg.criterion)+'</div><p>'+link('help','아이디나 비밀번호를 잊었어요 · 서비스별 도움 →','guideLink')+'</p>';
+}
+
 function studentPage(route,age,num){
  if(route==='workspace')return workspaceGuide(age);
  if(route==='home')return studentHome();
  if(route==='help')return back()+head('계정 도움','어느 서비스에서 막혔나요?','로그인하려던 화면의 서비스 이름을 확인하세요.')+'<div class="choices">'+choice('find','교육디지털원패스','학생 로그인에서 아이디 또는 비밀번호 찾기','①')+choice('penhelp','펜즈(PENZ)','펜즈 가입·로그인 오류 문의','②')+'</div>';
  if(route==='penhelp')return back('help','서비스 다시 선택')+head('계정 도움','펜즈 가입·로그인 문의','펜즈 첫 화면에서 ‘교육디지털원패스’를 눌러 학생 계정으로 로그인하세요.')+'<div class="card"><h3>원패스 로그인 후 펜즈에서 멈췄나요?</h3><p>홈페이지 기술지원에 오류가 난 단계와 화면에 나온 문구를 알려주세요.</p><p><a href="tel:07049160738">070-4916-0738</a> · <a href="tel:07049160739">070-4916-0739</a><br><a href="mailto:penz@foxsoft.kr">penz@foxsoft.kr</a><br>평일 09:00~18:00 (주말·공휴일 제외)</p><p class="helper">문의할 때 비밀번호와 인증번호는 보내지 마세요.</p>'+ext(URLS.home,'펜즈 로그인 열기')+' '+ext(URLS.help,'공식 문의처 보기')+'</div>'+link('find','원패스 학생 로그인에서 막혔어요');
  if(!pathways[route])return studentHome();
- if(!['u','o'].includes(age))return back(route==='find'?'help':'home')+head(route==='one'?'가입 1단계':route==='pen'?'가입 2단계':'계정 도움',pathways[route],'오늘 기준 학생의 만 나이를 선택하세요.')+'<div class="choices">'+choice(route+'/u/0','만 14세 미만','14번째 생일 전','→')+choice(route+'/o/0','만 14세 이상','14번째 생일 당일 또는 이후','→')+'</div>'+(route==='one'?'<p class="helper">'+link('pen','이미 원패스 계정이 있어요 → 펜즈 가입')+'</p>':'');
+ if(!['u','o'].includes(age))return back()+head(route==='find'?'계정 도움':route==='one'?'가입 1단계':'가입 2단계',pathways[route],'')+'<div class="entrySteps">'+(route==='find'?'':stageRail(route))+launchSite(route)+'</div><h2 class="sectionTitle">학생의 만 나이를 선택하세요</h2><div class="choices">'+choice(route+'/u/0','만 14세 미만','14번째 생일 전','→')+choice(route+'/o/0','만 14세 이상','14번째 생일 당일 또는 이후','→')+'</div>'+(route==='one'?link('pen','이미 원패스 계정이 있어요 → 펜즈 가입','guideLink'):'')+(route==='find'?'<p>휴대전화와 가입 때 등록한 이메일을 모두 사용할 수 없다면 담임선생님께 원패스 비밀번호 초기화를 요청하세요.</p>':'');
  const u=age==='u',ageName=u?'만 14세 미만':'만 14세 이상',school=u?'schoolu':'schoolo';
  let steps=[];
  if(route==='one') steps=[
@@ -147,7 +180,7 @@ function studentPage(route,age,num){
  [u?'법정대리인의 인증 수단을 선택하세요.':'학생 본인의 인증 수단을 선택하세요.',u?'authu':'autho',u?'법정대리인 명의의 휴대폰 또는 아이핀으로 인증해요.':'학적정보에서 ‘다음’을 누른 뒤 본인 명의의 휴대폰 또는 아이핀으로 인증해요.',u],
  ['아이디를 중복 체크하고 비밀번호를 정하세요.','details','학생이 원패스에서 사용할 계정 정보를 입력해요.'],
  ['이메일 인증을 마치고 ‘다음’을 누르세요.','email','‘인증번호 발송’을 누르고 이메일로 받은 번호를 공식 화면에 입력한 뒤 ‘인증번호 확인’을 눌러요.'],
- ['원패스의 ‘가입이 완료되었습니다.’를 확인하세요.','done1','이제 만든 원패스 학생 계정으로 펜즈 가입을 이어 가세요.']
+ ['원패스의 ‘가입이 완료되었습니다.’를 확인하세요.','done1','1단계를 마쳤어요. 다음은 2단계 펜즈 회원가입, 그다음은 3단계 구글 워크스페이스 연결이에요.']
  ];
  if(route==='pen')steps=[
  ['펜즈 공식 가입 화면을 열고 약관의 ‘상세보기’를 누르세요.','terms2','각 필수 항목을 읽고 팝업 아래 확인 버튼을 누른 다음 동의를 선택해요.',null,ext(URLS.join,'펜즈 공식 가입 화면 열기')],
@@ -166,7 +199,7 @@ function studentPage(route,age,num){
  ];
  const base=route+'/'+age+'/',i=clamp(num,steps.length);
  const following=route==='one'?['pen/'+age+'/0','펜즈 가입으로 →']:route==='find'?['pen/'+age+'/0','펜즈 가입으로 →']:['workspace/0','구글 워크스페이스 가입으로 →'];
- return back()+head(route==='find'?'계정 도움':route==='one'?'가입 1단계 · 원패스':'가입 2단계 · 펜즈',pathways[route],'')+'<div class="row"><b>'+ageName+'</b> '+link(route,'나이 다시 선택','ageReset')+'</div>'+card(steps,i,base,following,route==='find'?'학생용 원패스 매뉴얼 · 10쪽':route==='pen'?'펜즈 공식 도움말 · 회원가입':'')+(route==='one'?'<p class="helper">'+link('pen/'+age+'/0','원패스 계정이 있다면 펜즈 가입으로 →')+'</p><p class="helper">가정에서 원패스 본인인증이 어려우면 담임선생님께 가입 지원을 요청하세요.</p>':'');
+ return back()+head(route==='find'?'계정 도움':route==='one'?'가입 1단계 · 원패스':'가입 2단계 · 펜즈',pathways[route],'')+(route==='find'?'':stageRail(route))+'<div class="row"><b>'+ageName+'</b> '+link(route,'나이 다시 선택','ageReset')+'</div>'+card(steps,i,base,following,route==='find'?'학생용 원패스 매뉴얼 · 10쪽':route==='pen'?'펜즈 공식 도움말 · 회원가입':'')+(route==='find'&&i===1?'<p>'+link('pen/'+age+'/0','계정을 찾았어요 → 펜즈 가입으로','btn solid')+'</p>':'')+(route!=='find'&&((route==='one'&&i<=2)||(route==='pen'&&i===4))?link('find/'+age+'/0','원패스 아이디·비밀번호를 잊었나요? 먼저 찾기 →','guideLink'):'')+(route==='one'?'<p class="helper">'+link('pen/'+age+'/0','원패스 계정이 있다면 펜즈 가입으로 →')+'</p><p class="helper">가정에서 원패스 본인인증이 어려우면 담임선생님께 가입 지원을 요청하세요.</p>':'');
 }
 
 const original=document.documentElement.outerHTML;
@@ -196,10 +229,10 @@ function figure(id,title){
 
 function card(steps,i,base,next,source){
  const [title,img,note,flag,action]=steps[i];
- const forward=i+1<steps.length?[base+(i+1),base.startsWith('pen/')&&i===steps.length-2?'완료 화면을 확인했어요 →':'다음 →']:next;
+ const forward=i+1<steps.length?[base+(i+1),base.startsWith('pen/')&&i===steps.length-2?'완료 화면을 확인했어요 →':base.startsWith('find/')&&i===1?'두 방법 모두 사용할 수 없어요 →':'안내 다음 단계 →']:next;
  const badge=flag?'<div class="flag">'+esc(typeof flag==='string'?flag:'여기서 보호자와 함께하세요')+'</div>':'';
  const sourceText=source.startsWith('펜즈')?'<a target="_blank" rel="noopener noreferrer" href="'+URLS.help+'">'+esc(source)+'</a>':esc(source);
- const text='<div class="stepcopy">'+badge+'<h2 class="instruction">'+esc(title)+'</h2>'+(note?'<p>'+esc(note)+'</p>':'')+(action||'')+(!img&&source?'<p class="helper">'+sourceText+'</p>':'')+'</div>';
+ const text='<div class="stepcopy">'+badge+'<h2 class="instruction">'+esc(title)+'</h2>'+(note?'<p>'+esc(note)+'</p>':'')+(action?launchSite(base.split('/')[0],base.startsWith('one/')?'첫 화면에서 ‘로그인’을 누르고 ‘학생’을 선택하세요.':base.startsWith('workspace/')&&i===6?'구글 워크스페이스 카드에서 Drive를 누르세요.':null):'')+(!action&&i>0&&i<steps.length-1&&base.split('/')[0]!=='find'?'<p class="resumeSite">열어 둔 공식 탭에서 진행하세요. <a target="_blank" rel="noopener noreferrer" href="'+entryData(base.split('/')[0])[2]+'">공식 사이트 다시 열기 ↗</a></p>':'')+(!img&&source?'<p class="helper">'+sourceText+'</p>':'')+'</div>';
  return '<section class="card step"><div class="counter"><b>'+String(i+1).padStart(2,'0')+' / '+String(steps.length).padStart(2,'0')+'</b><span class="track"><i style="width:'+((i+1)/steps.length*100)+'%"></i></span></div><div class="stepbody">'+text+(img?figure(img,title):'')+'</div><div class="actions">'+(i?link(base+(i-1),'← 이전','btn'):'')+link(forward[0],forward[1],'btn solid')+'</div></section><details class="box"><summary>이 절차의 전체 순서</summary><ol class="reportlist">'+steps.map(([t],j)=>'<li>'+link(base+j,t)+'</li>').join('')+'</ol></details>';
 }
 function workspaceGuide(stepNumber){
@@ -215,7 +248,7 @@ function workspaceGuide(stepNumber){
  const i=clamp(stepNumber,steps.length);
  const shortcut=i<5?'<p class="helper">'+link('workspace/5','이미 가입했어요 · 연동 상태 확인 →')+'</p>':'';
  const help='<details class="box"><summary>구글 가입이나 로그인이 되지 않아요</summary><p>펜즈에 다시 로그인해 구글 워크스페이스의 연동 여부를 확인하세요. 문제가 계속되면 구글 계정 및 서비스 문의 <a href="tel:07050563838">070-5056-3838</a> 또는 <a href="mailto:help@aicore.co.kr">help@aicore.co.kr</a>로 문의하세요. 비밀번호나 인증번호는 보내지 마세요.</p><p><a target="_blank" rel="noopener noreferrer" href="https://www.penz.kr/info/help">펜즈 공식 문의처 ↗</a></p></details>';
- return back()+head('가입 3단계 · 교육용 클라우드','구글 워크스페이스 가입','펜즈에 가입한 학생이 학교용 구글 계정을 연결하는 단계입니다.')+card(steps,i,'workspace/',teacher?['check/0','가입 현황 확인으로 →']:['home','처음으로'],'')+shortcut+help;
+ return back()+head('가입 3단계 · 교육용 클라우드','구글 워크스페이스 가입','펜즈에 가입한 학생이 학교용 구글 계정을 연결하는 단계입니다.')+stageRail('workspace')+(i===0?link('find','원패스 아이디·비밀번호 찾기 →','guideLink'):'')+card(steps,i,'workspace/',teacher?['check/0','가입 현황 확인으로 →']:['home','처음으로'],'')+shortcut+help;
 }
 
 function updateFooter(){document.getElementById('contact').textContent='교내 문의　'+cfg.contact;}
