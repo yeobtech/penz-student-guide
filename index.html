@@ -153,9 +153,10 @@ function stageRail(active){
 function recoverBox(){
  return '<section class="recoverBox" aria-labelledby="recoverTitle"><div><h2 id="recoverTitle">원패스 아이디나 비밀번호를 잊었나요?</h2><p>먼저 원패스 첫 화면에서 <strong>‘아이디/비밀번호 찾기’</strong>를 누르세요.</p><p class="recoverFallback">휴대전화와 가입 때 등록한 이메일을 모두 쓸 수 없다면 담임선생님께 원패스 비밀번호 초기화를 요청하세요.</p></div><div>'+launchSite('find')+link('find','나이에 맞는 찾기 방법 보기 →','guideLink')+'</div></section>';
 }
+function homeConsentNotice(){return "<aside class=\"callout\"><strong>만 14세 미만 학생은 집에서 가입합니다.</strong><br>부모님 등 법정대리인의 동의를 받고 보호자와 함께 가입을 마칩니다. 등교 후 담임선생님께 펜즈 가입 완료 화면이나 로그인 성공 화면을 보여드립니다.</aside>";}
 function studentHome(){
  const stages=['one','pen','workspace'];
- return '<div class="entryHeading"><p>'+esc(cfg.school)+' · 학생·학부모용</p><h1>펜즈 학생 가입 안내</h1><strong>수업 준비는 세 단계예요.</strong><p>원패스 다음은 펜즈 가입, 펜즈 다음은 구글 계정 연결이에요.</p>'+'<p class="quickHint">지금 필요한 공식 사이트 열기 ↗ · 새 탭</p>'+stageRail('')+'</div>'+recoverBox()+'<section class="entryDirectory"><h2>어디에서 가입하나요?</h2><div class="entryCards">'+stages.map((key,i)=>{
+ return '<div class="entryHeading"><p>'+esc(cfg.school)+' · 학생·학부모용</p><h1>펜즈 학생 가입 안내</h1><strong>수업 준비는 세 단계예요.</strong><p>원패스 다음은 펜즈 가입, 펜즈 다음은 구글 계정 연결이에요.</p>'+'<p class="quickHint">지금 필요한 공식 사이트 열기 ↗ · 새 탭</p>'+stageRail('')+'</div>'+homeConsentNotice()+recoverBox()+'<section class="entryDirectory"><h2>어디에서 가입하나요?</h2><div class="entryCards">'+stages.map((key,i)=>{
   const [name,situation,,,,finish,route]=entryData(key);
   return '<article><p class="entryIndex">'+(i+1)+'단계 · '+situation+'</p><h3>'+name+'</h3>'+launchSite(key)+link(route,'사진으로 가입 순서 보기 →','guideLink')+'<p class="entryFinish">'+finish+'</p></article>';
  }).join('')+'</div></section><div class="schoolNote"><b>가입 기한</b> '+esc(cfg.due)+'　 <b>학교 보고 기준</b> '+esc(cfg.criterion)+'</div><p>'+link('help','아이디나 비밀번호를 잊었어요 · 서비스별 도움 →','guideLink')+'</p>';
@@ -199,7 +200,7 @@ function studentPage(route,age,num){
  ];
  const base=route+'/'+age+'/',i=clamp(num,steps.length);
  const following=route==='one'?['pen/'+age+'/0','펜즈 가입으로 →']:route==='find'?['pen/'+age+'/0','펜즈 가입으로 →']:['workspace/0','구글 워크스페이스 가입으로 →'];
- return back()+head(route==='find'?'계정 도움':route==='one'?'가입 1단계 · 원패스':'가입 2단계 · 펜즈',pathways[route],'')+(route==='find'?'':stageRail(route))+'<div class="row"><b>'+ageName+'</b> '+link(route,'나이 다시 선택','ageReset')+'</div>'+card(steps,i,base,following,route==='find'?'학생용 원패스 매뉴얼 · 10쪽':route==='pen'?'펜즈 공식 도움말 · 회원가입':'')+(route==='find'&&i===1?'<p>'+link('pen/'+age+'/0','계정을 찾았어요 → 펜즈 가입으로','btn solid')+'</p>':'')+(route!=='find'&&((route==='one'&&i<=2)||(route==='pen'&&i===4))?link('find/'+age+'/0','원패스 아이디·비밀번호를 잊었나요? 먼저 찾기 →','guideLink'):'')+(route==='one'?'<p class="helper">'+link('pen/'+age+'/0','원패스 계정이 있다면 펜즈 가입으로 →')+'</p><p class="helper">가정에서 원패스 본인인증이 어려우면 담임선생님께 가입 지원을 요청하세요.</p>':'');
+ return back()+head(route==='find'?'계정 도움':route==='one'?'가입 1단계 · 원패스':'가입 2단계 · 펜즈',pathways[route],'')+(route==='find'?'':stageRail(route))+'<div class="row"><b>'+ageName+'</b> '+link(route,'나이 다시 선택','ageReset')+'</div>'+(u&&i===0&&route!=='find'?homeConsentNotice():'')+card(steps,i,base,following,route==='find'?'학생용 원패스 매뉴얼 · 10쪽':route==='pen'?'펜즈 공식 도움말 · 회원가입':'')+(route==='find'&&i===1?'<p>'+link('pen/'+age+'/0','계정을 찾았어요 → 펜즈 가입으로','btn solid')+'</p>':'')+(route!=='find'&&((route==='one'&&i<=2)||(route==='pen'&&i===4))?link('find/'+age+'/0','원패스 아이디·비밀번호를 잊었나요? 먼저 찾기 →','guideLink'):'')+(route==='one'?'<p class="helper">'+link('pen/'+age+'/0','원패스 계정이 있다면 펜즈 가입으로 →')+'</p><p class="helper">가정에서 원패스 본인인증이 어려우면 담임선생님께 가입 지원을 요청하세요.</p>':'');
 }
 
 const original=document.documentElement.outerHTML;
